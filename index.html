@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>hay kalo aku chat ada yang marah nga </title>
+
+    <style>
+        body {
+            margin: 0;
+            font-family: 'Segoe UI', sans-serif;
+            background: #e5e5e5;
+        }
+
+        .container {
+            width: 85%;
+            margin: 30px auto;
+            display: flex;
+            background: white;
+            border-radius: 15px;
+            overflow: hidden;
+            box-shadow: 0 10px 25px rgba(0,0,0,0.2);
+        }
+
+        /* SIDEBAR */
+        .sidebar {
+            width: 30%;
+            background: linear-gradient(180deg, #2f3e4e, #1c2833);
+            color: white;
+            padding: 30px;
+            text-align: center;
+        }
+
+        .profile img {
+            width: 140px;
+            height: 140px;
+            border-radius: 50%;
+            border: 4px solid white;
+            object-fit: cover;
+        }
+
+        .sidebar h2 {
+            margin-top: 15px;
+        }
+
+        .menu {
+            margin-top: 30px;
+        }
+
+        .menu button {
+            width: 100%;
+            padding: 12px;
+            margin: 10px 0;
+            border: none;
+            border-radius: 8px;
+            background: rgba(255,255,255,0.1);
+            color: white;
+            cursor: pointer;
+            transition: 0.3s;
+        }
+
+        .menu button:hover {
+            background: #3498db;
+            transform: scale(1.05);
+        }
+
+        /* CONTENT */
+        .content {
+            width: 70%;
+            padding: 30px;
+
+            background-image: url("images/senja.png");
+            background-repeat: no-repeat;
+            background-size: cover;
+}
+    
+        .section {
+            display: none;
+            animation: fade 0.5s;
+        }
+
+        .active {
+            display: block;
+        }
+
+        @keyframes fade {
+            from {opacity: 0; transform: translateY(10px);}
+            to {opacity: 1; transform: translateY(0);}
+        }
+
+        h3 {
+            color: #2f3e4e;
+            border-bottom: 2px solid #ddd;
+            padding-bottom: 5px;
+        }
+
+        /* POPUP */
+        .popup {
+            display: none;
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.6);
+        }
+
+        .popup-box {
+            background: white;
+            width: 300px;
+            padding: 20px;
+            margin: 120px auto;
+            border-radius: 10px;
+            text-align: center;
+            animation: fade 0.3s;
+        }
+
+        .close {
+            margin-top: 10px;
+            display: inline-block;
+            cursor: pointer;
+            color: red;
+        }
+    </style>
+</head>
+
+<body>
+
+<div class="container">
+
+    <!-- SIDEBAR -->
+    <div class="sidebar">
+        <div class="profile">
+            <img src="https://i.imgur.com/8Km9tLL.jpg">
+            <h2>Alfatah</h2>
+        </div>
+
+        <div class="menu">
+            <button onclick="show('home')">Home</button>
+            <button onclick="show('edu')">Pendidikan</button>
+            <button onclick="show('skill')">Skill</button>
+            <button onclick="show('hobby')">Hobby</button>
+            <button onclick="openPopup()">Contact</button>
+        </div>
+    </div>
+
+    <!-- CONTENT -->
+    <div class="content">
+
+        <div id="home" class="section active">
+            <h3>Profile</h3>
+            <p>MOCHAMAD ALFATAH SYAIPA
+Saya adalah lulusan sekolah menengah kejuruan di bidang teknik komputer dan jaringan. Berpengalaman dalam mengelola jaringan dan komputer, aktif dalam kegiatan sosial, serta berani bekerja secara aktif dengan intensitas tinggi di bidang tertentu dan saya melanjutkan ke universitas HALIM SANUSI BANDUNG </p>
+        </div>
+
+        <div id="edu" class="section">
+            <h3>Pendidikan</h3>
+            <ul>
+                <li>SDN 084 (2012-2018)</li>
+                <li>MTS Multazam (2018-2021)</li>
+                <li>SMK Alhadi Bandung (2021-2024)</li>
+                <li>Universitas HALIM SANUSI BANDUNG (2024-present)</li>
+            </ul>
+        </div>
+
+        <div id="skill" class="section">
+            <h3>Skill</h3>
+            <ul>
+                <li>Mikrotik</li>
+                <li>Instalasi Windows</li>
+                <li>Networking</li>
+            </ul>
+        </div>
+
+        <div id="hobby" class="section">
+            <h3>Hobby</h3>
+            <ul>
+                <li>Badminton</li>
+                <li>Hiking</li>
+            </ul>
+        </div>
+
+    </div>
+
+</div>
+
+<!-- POPUP -->
+<div id="popup" class="popup">
+    <div class="popup-box">
+        <h3>Contact</h3>
+        <p>Email: Mochamadalfatah29@email.com</p>
+        <p>HP: +6285934881948</p>
+        <div class="close" onclick="closePopup()">Tutup</div>
+    </div>
+</div>
+
+<script>
+function show(id) {
+    let sections = document.querySelectorAll('.section');
+    sections.forEach(sec => sec.classList.remove('active'));
+    document.getElementById(id).classList.add('active');
+}
+
+function openPopup() {
+    document.getElementById("popup").style.display = "block";
+}
+
+function closePopup() {
+    document.getElementById("popup").style.display = "none";
+}
+</script>
+    
+
+
+</body>
+</html>
